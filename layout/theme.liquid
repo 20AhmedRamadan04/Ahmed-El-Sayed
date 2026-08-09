@@ -15,6 +15,20 @@
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
+    {%- comment -%}
+      The Gift Guide page is built to a Figma design that uses Jost and Lustria.
+      Both are loaded here only for that template so the rest of the store keeps
+      using the fonts picked in theme settings.
+    {%- endcomment -%}
+    {%- if template.suffix == 'gift-guide' -%}
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lustria:wght@400;500&display=swap"
+      >
+    {%- endif -%}
+
     <title>
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -330,7 +344,9 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {% sections 'header-group' %}
+    {% unless template.suffix == 'gift-guide' %}
+      {% sections 'header-group' %}
+    {% endunless %}
 
     <main
       id="MainContent"
@@ -342,7 +358,9 @@
       {{ content_for_layout }}
     </main>
 
-    {% sections 'footer-group' %}
+    {% unless template.suffix == 'gift-guide' %}
+      {% sections 'footer-group' %}
+    {% endunless %}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

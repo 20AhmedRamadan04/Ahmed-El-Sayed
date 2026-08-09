@@ -1,0 +1,131 @@
+{%- comment -%}
+  Renders the option groups of a product for the quick view popup.
+
+  It is called twice so swatches always come before drop-downs, the way the
+  design lays them out, whatever order the options are in on the product.
+
+  Colour options become a row of radio buttons with a chip of the colour.
+  Every other option becomes a listbox: a real `<select>` holds the value so
+  the form stays a form, and the button plus list next to it are what the
+  shopper sees, because a native option list cannot be styled to match the
+  design. `gift-grid.js` keeps the two in step.
+
+  Accepts:
+  - product: {Object} the product being shown.
+  - block_id: {String} id of the grid block, used to keep input ids unique.
+  - only: {String} 'colour' to render the swatch groups, anything else to
+    render the remaining groups as listboxes.
+{%- endcomment -%}
+
+{%- for option in product.options_with_values -%}
+  {%- liquid
+    assign option_name = option.name | downcase
+    assign is_colour = false
+    if option_name contains 'color' or option_name contains 'colour'
+      assign is_colour = true
+    endif
+
+    assign wanted = false
+    if only == 'colour' and is_colour
+      assign wanted = true
+    elsif only != 'colour' and is_colour == false
+      assign wanted = true
+    endif
+
+    assign group_id = 'GiftOption-' | append: block_id | append: '-' | append: option.position
+    assign placeholder = 'Choose your ' | append: option_name
+  -%}
+
+  {%- if wanted -%}
+    <div class="gift-popup__option">
+      <span class="gift-popup__option-label" id="{{ group_id }}">{{ option.name }}</span>
+
+      {%- if is_colour -%}
+        {%- comment -%}
+          Radio inputs do the work here, so the group is keyboard accessible
+          and the selected state is pure CSS.
+        {%- endcomment -%}
+        <div class="gift-popup__swatches" role="group" aria-labelledby="{{ group_id }}">
+          {%- for value in option.values -%}
+            {%- liquid
+              assign input_id = group_id | append: '-' | append: forloop.index
+              assign css_colour = value | downcase | replace: ' ', '' | escape
+            -%}
+            <input
+              type="radio"
+              class="gift-popup__swatch-input gift-visually-hidden"
+              id="{{ input_id }}"
+              name="{{ group_id }}"
+              value="{{ value | escape }}"
+              data-gift-option
+              data-option-position="{{ option.position }}"
+            >
+            <label class="gift-popup__swatch" for="{{ input_id }}">
+              <span class="gift-popup__swatch-chip" style="background-color: {{ css_colour }};"></span>
+              <span class="gift-popup__swatch-name">{{ value }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="gift-popup__select" data-gift-select>
+          {%- comment -%}
+            Hidden from both the pointer and the screen reader: the listbox
+            below is the accessible control, this only carries the value.
+          {%- endcomment -%}
+          <select
+            class="gift-popup__select-native gift-visually-hidden"
+            tabindex="-1"
+            aria-hidden="true"
+            data-gift-option
+            data-option-position="{{ option.position }}"
+          >
+            <option value="" selected disabled>{{ placeholder }}</option>
+            {%- for value in option.values -%}
+              <option value="{{ value | escape }}">{{ value }}</option>
+            {%- endfor -%}
+          </select>
+
+          <button
+            type="button"
+            class="gift-popup__select-toggle"
+            id="{{ group_id }}-toggle"
+            aria-haspopup="listbox"
+            aria-controls="{{ group_id }}-list"
+            aria-expanded="false"
+            aria-labelledby="{{ group_id }} {{ group_id }}-toggle"
+            data-gift-select-toggle
+          >
+            <span class="gift-popup__select-value" data-gift-select-value>{{ placeholder }}</span>
+            <span class="gift-popup__select-caret" aria-hidden="true">
+              <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </span>
+          </button>
+
+          <ul
+            class="gift-popup__select-list"
+            id="{{ group_id }}-list"
+            role="listbox"
+            aria-labelledby="{{ group_id }}"
+            tabindex="-1"
+            hidden
+            data-gift-select-list
+          >
+            {%- for value in option.values -%}
+              <li
+                class="gift-popup__select-option"
+                id="{{ group_id }}-opt-{{ forloop.index }}"
+                role="option"
+                aria-selected="false"
+                data-value="{{ value | escape }}"
+              >
+                {{ value }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endfor -%}
