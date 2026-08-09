@@ -1,0 +1,186 @@
+{%- comment -%}
+  GIFT BANNER
+  ------------------------------------------------------------------
+  Top part of the Gift Guide page: the slim utility bar, the hero with
+  the line-art illustration and the message strip underneath.
+
+  The page replaces the theme header on this template (see layout/theme.liquid),
+  so the utility bar doubles as the header and carries the logo.
+{%- endcomment -%}
+
+{{ 'gift-guide.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gift-banner.js' | asset_url }}" defer="defer"></script>
+
+<section class="gift-banner">
+  <div class="gift-banner__topbar">
+    {%- comment -%} Only visible on mobile, where the bar collapses to logo + menu. {%- endcomment -%}
+    <button
+      type="button"
+      class="gift-banner__menu-toggle"
+      aria-expanded="false"
+      aria-controls="GiftBannerMenu-{{ section.id }}"
+      aria-label="{{ 'sections.header.menu' | t }}"
+      data-gift-menu-toggle
+    >
+      <span class="gift-banner__menu-bar"></span>
+      <span class="gift-banner__menu-bar"></span>
+      <span class="gift-banner__menu-bar"></span>
+    </button>
+
+    <a class="gift-banner__logo-link" href="{{ routes.root_url }}">
+      {%- render 'gift-logo', image: section.settings.logo -%}
+    </a>
+
+    {%- comment -%}
+      `display: contents` on desktop keeps these two as direct children of the
+      bar, so they line up with the logo. On mobile the same element turns into
+      the drop-down panel opened by the menu button.
+    {%- endcomment -%}
+    <div class="gift-banner__menu" id="GiftBannerMenu-{{ section.id }}" data-gift-menu>
+      {%- if section.settings.top_message != blank -%}
+        <p class="gift-banner__message">{{ section.settings.top_message }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.top_button_text != blank -%}
+        <a
+          class="gift-banner__pill-button"
+          href="{{ section.settings.top_button_link | default: routes.all_products_collection_url }}"
+        >
+          <span>{{ section.settings.top_button_text }}</span>
+          {%- render 'gift-arrow' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="gift-banner__hero">
+    {%- comment -%}
+      The illustration ships as two SVGs so the copy can sit in the empty
+      area on the left of the frame without anything overlapping it.
+    {%- endcomment -%}
+    <div class="gift-banner__media">
+      <img
+        class="gift-banner__art gift-banner__art--top"
+        src="{{ 'gift-guide-banner.svg' | asset_url }}"
+        width="1440"
+        height="390"
+        alt=""
+        loading="eager"
+      >
+      <img
+        class="gift-banner__art gift-banner__art--bottom"
+        src="{{ 'gift-guide-right-hero.svg' | asset_url }}"
+        width="890"
+        height="402"
+        alt=""
+        loading="eager"
+      >
+    </div>
+
+    <div class="gift-banner__content">
+      {%- if section.settings.hero_title != blank -%}
+        <h1 class="gift-banner__title">{{ section.settings.hero_title }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.hero_description != blank -%}
+        <p class="gift-banner__description">{{ section.settings.hero_description }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%}
+      Kept outside the copy block: on desktop it sits under the paragraph, on
+      mobile it moves on top of the illustration.
+    {%- endcomment -%}
+    {%- if section.settings.hero_button_text != blank -%}
+      <a
+        class="gift-banner__cta"
+        href="{{ section.settings.hero_button_link | default: routes.all_products_collection_url }}"
+      >
+        <span>{{ section.settings.hero_button_text }}</span>
+        {%- render 'gift-arrow' -%}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.strip_message != blank -%}
+    <p class="gift-banner__strip">{{ section.settings.strip_message }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Gift banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top bar"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Leave empty to use the TISSO VISON wordmark from the design."
+    },
+    {
+      "type": "text",
+      "id": "top_message",
+      "label": "Message",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "top_button_text",
+      "label": "Button label",
+      "default": "Choose gift"
+    },
+    {
+      "type": "url",
+      "id": "top_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Description",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season."
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Message strip"
+    },
+    {
+      "type": "text",
+      "id": "strip_message",
+      "label": "Text",
+      "default": "Sustainable, ethically made clothes in sizes XXS to 6XL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift banner"
+    }
+  ]
+}
+{% endschema %}

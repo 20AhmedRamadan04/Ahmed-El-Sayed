@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "gift_banner": {
+      "type": "gift-banner",
+      "settings": {
+        "top_message": "Find the ideal gift for your loved ones.",
+        "top_button_text": "Choose gift",
+        "top_button_link": "shopify://collections/all",
+        "hero_title": "The Gift Guide",
+        "hero_description": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.",
+        "hero_button_text": "Shop now",
+        "hero_button_link": "shopify://collections/all",
+        "strip_message": "Sustainable, ethically made clothes in sizes XXS to 6XL"
+      }
+    },
+    "gift_grid": {
+      "type": "gift-grid",
+      "blocks": {
+        "bag": {
+          "type": "product",
+          "settings": {
+            "product": "black-leather-bag",
+            "hotspot_x": 62,
+            "hotspot_y": 56
+          }
+        },
+        "tuxedo": {
+          "type": "product",
+          "settings": {
+            "product": "blue-silk-tuxedo",
+            "hotspot_x": 84,
+            "hotspot_y": 52
+          }
+        },
+        "chequered_shirt": {
+          "type": "product",
+          "settings": {
+            "product": "chequered-red-shirt",
+            "hotspot_x": 63,
+            "hotspot_y": 21
+          }
+        },
+        "leather_jacket": {
+          "type": "product",
+          "settings": {
+            "product": "classic-leather-jacket",
+            "hotspot_x": 72,
+            "hotspot_y": 18
+          }
+        },
+        "varsity_top": {
+          "type": "product",
+          "settings": {
+            "product": "classic-varsity-top",
+            "hotspot_x": 52,
+            "hotspot_y": 26
+          }
+        },
+        "denim_top": {
+          "type": "product",
+          "settings": {
+            "product": "dark-denim-top",
+            "hotspot_x": 76,
+            "hotspot_y": 39
+          }
+        }
+      },
+      "block_order": ["bag", "tuxedo", "chequered_shirt", "leather_jacket", "varsity_top", "denim_top"],
+      "settings": {
+        "heading": "Tisso vison in the wild",
+        "gift_product": "dark-winter-jacket",
+        "gift_trigger_values": "Black, Medium|M"
+      }
+    }
+  },
+  "order": ["gift_banner", "gift_grid"]
+}
